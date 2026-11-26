@@ -39,10 +39,10 @@ Evaluated across a verified benchmark suite (**5 algorithmic problem sets**, **3
 | Required Metric | Baseline (Token Winnowing) | JPlag (v5.1.0 GST) | SynapsCode (Proposed AST) | Improvement / Advantage |
 | :--- | :---: | :---: | :---: | :---: |
 | **1. ROC-AUC (Overall)** | $85.49\%$ | $89.94\%$ | **$92.80\%$** | **$+7.31\%$** over Baseline |
-| **2. AI Rewrite Recall** | $90.00\%$ | $70.00\%$ *(missed 30%)* | **$100.00\%$** | **100% Detection Rate** |
-| **3. Optimal F1-Score** | $82.14\%$ | $81.63\%$ | **$87.27\%$** | **$+5.13\%$** over Baseline |
-| **4. Precision** | $74.19\%$ | $95.45\%$ | **$92.31\%$** | **High Precision Margin** |
-| **5. Pairwise Comparison Time** | $1.983\text{ ms}$ | $\approx 33\text{ ms}$ | **$0.930\text{ ms}$** | **$2.1\times$ Faster than Baseline** |
+| **2. Recall (Overall / LLM Subset)** | $92.00\%$ / $90.00\%$ | — / $70.00\%$ *(JPlag LLM)* | **$96.00\%$ / $100.00\%$** | **100% LLM Rewrite Recall** |
+| **3. Optimal F1-Score (Overall)** | $82.14\%$ | $81.63\%$ | **$87.27\%$** | **$+5.13\%$** over Baseline |
+| **4. Precision (at optimal $\tau^*$)** | $74.19\%$ | $95.45\%$ | **$80.00\%$** | **$+5.81\%$** over Baseline |
+| **5. Pairwise Comparison Time** | $1.211\text{ ms}$ | $\approx 33\text{ ms}$ | **$0.548\text{ ms}$** | **$2.2\times$ Faster than Baseline** |
 
 <div align="center">
   <img src="results/roc_curves.png" width="48%" alt="ROC Curves">
@@ -50,6 +50,10 @@ Evaluated across a verified benchmark suite (**5 algorithmic problem sets**, **3
 </div>
 
 > **Critical Empirical Finding:** When an LLM encapsulated procedural dynamic programming code into a class wrapper with helper methods, JPlag scored **$0.0\%$** similarity (complete failure), and the MOSS baseline dropped to **$6.06\%$** (indistinguishable from independent solutions). **SynapsCode detected it with $40.71\%$ similarity**, maintaining a clean operational boundary.
+
+### Known Limitations
+- **Small benchmark scope:** Quantitative metrics (ROC-AUC 92.80%, F1 87.27%) are measured on **60 labeled pairs across 5 algorithmic problems** (35 Python source programs); generalization to larger multi-file codebases is not established.
+- **Tree-Sitter C++ is a prototype:** `multilang/tree_sitter_detector.py` provides experimental C++ CST normalization covered by 3 unit tests (`tests/test_multilang.py`) and has not been quantitatively benchmarked.
 
 ---
 
@@ -61,7 +65,7 @@ SynapsCode features a modern web dashboard built with **React 19, TypeScript, Ta
 2. **Threat Matrix Scanner**: Batch repository-wide audit with ranked threat pairs and evasion deltas.
 3. **Benchmark Hub & JPlag**: Interactive publication ROC curves, category breakdown charts, and 3-way evaluation comparisons.
 4. **Neural Pipeline**: Interactive 5-stage explainability walkthrough demonstrating mathematical guarantees (ACM SIGMOD 2003 Theorem 1).
-5. **Tree-Sitter Multi-Lang Studio**: Native C++ and Python cross-paradigm plagiarism detection.
+5. **Tree-Sitter Multi-Lang Studio (Prototype)**: Tree-Sitter Concrete Syntax Tree (CST) parsing for Python and C++ (`multilang/tree_sitter_detector.py`). Note: Tree-Sitter C++ support is an early prototype verified only on unit-level snippets (`tests/test_multilang.py`) and is **not** evaluated on the 60-pair Python benchmark suite.
 
 Launch locally:
 ```bash
